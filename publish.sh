@@ -67,5 +67,8 @@ else
   git commit -m "weekly update: $(date +%F)" >/dev/null 2>&1
   echo "已提交"
 fi
-git push origin main
+if ! git push origin main; then
+  echo "!! 首次推送失败，尝试绕过本地代理环境变量重推（HTTP_PROXY/HTTPS_PROXY 指向未监听端口时会握手失败）"
+  git -c http.proxy= -c https.proxy= -c http.version=HTTP/1.1 push origin main
+fi
 echo "✅ 已推送 → https://sansunnycn.github.io/energy-storage-weekly/"
