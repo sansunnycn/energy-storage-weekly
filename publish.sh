@@ -18,7 +18,7 @@ for f in "${FILES[@]}"; do
   d="${f%.html}"
   tag=""
   if [ "$FIRST" = "1" ]; then tag=' <span class="badge">本期</span>'; FIRST=0; fi
-  LIST+="  <div class=\"card\"><span class=\"date\">${d}</span><a href=\"${f}\">储能行业市场周报（全国+广东）</a>${tag}</div>\n"
+  LIST+="  <div class=\"card\"><span class=\"date\">${d}</span><a href=\"${f}\">储能行业市场周报（全国+广东+广西）</a>${tag}</div>\n"
 done
 
 cat > index.html <<INDEXEOF
@@ -46,7 +46,7 @@ cat > index.html <<INDEXEOF
 <body>
 <header><div class="wrap-in">
   <h1>储能行业市场周报</h1>
-  <div class="sub">中国 · 重点独立储能/电网侧 · 广东区域专项｜每周更新，历史可查</div>
+  <div class="sub">中国 · 重点独立储能/电网侧 · 广东/广西区域专项｜每周更新，历史可查</div>
 </div></header>
 <div class="wrap">
   <div class="card note">本页为归档首页：每周一自动生成新一期并追加至下方列表，点击可查看任意历史周报。内容由公开信息检索整理，标注【待核】项发布/上报前请以官方原文复核，不构成投资建议。</div>
